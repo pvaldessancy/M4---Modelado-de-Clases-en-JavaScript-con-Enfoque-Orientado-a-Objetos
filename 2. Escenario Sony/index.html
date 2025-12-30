@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Sony Chile</title>
+    <style>
+        :root {
+            --sony-black: #000000;
+            --sony-dark-gray: #1a1a1a;
+            --sony-light-gray: #f0f0f0;
+            --sony-blue: #2f3590;
+            --text-color: #ffffff;
+            --card-bg: #222222;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--sony-black);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .category-section {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--text-color);
+            padding-left: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #333;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            border-color: #555;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .card .model {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .card .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: auto;
+            color: #fff;
+        }
+
+        .card .details {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #ccc;
+            border-top: 1px solid #444;
+            padding-top: 12px;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background-color: #333;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        /* Loading animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SONY <span style="font-weight: 300; font-size: 1rem; color: #aaa;">| Catálogo</span></h1>
+    </header>
+
+    <div class="container" id="catalogo">
+        <!-- Products will be injected here by JS -->
+    </div>
+
+    <footer>
+        &copy; 2025 Diseñado por Paula Valdés Sancy. Todos los derechos reservados.
+    </footer>
+
+    <script src="sony.js"></script>
+</body>
+
+</html>
